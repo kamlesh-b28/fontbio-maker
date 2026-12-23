@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Fontbio Maker • Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div>
+  <main class="auth-wrap">
+    <section class="glass-card auth-card">
+      <div class="brand brand-center"><div class="logo-box">F</div><div><h1>Fontbio Maker</h1><p>Bio Generator • Font Styles • Pro</p></div></div>
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to access your Fontbio Maker account.</p>
+      <form id="loginForm">
+        <div class="form-group"><label for="email">Gmail ID</label><input id="email" name="email" type="email" placeholder="example@gmail.com" autocomplete="email" required></div>
+        <div class="form-group"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required minlength="8"></div>
+        <div class="form-row"><label class="checkbox-label"><input type="checkbox" id="remember"> Remember me</label><a href="#" id="forgotLink">Forgot password?</a></div>
+        <button class="btn-primary full-width" type="submit">Login</button>
+      </form>
+      <div class="auth-foot">New to Fontbio Maker? <a href="#" id="showRegister">Create account</a></div>
+      <form id="registerForm" class="hidden">
+        <h2>Create Account</h2><p class="subtitle">Register with your email address.</p>
+        <div class="form-group"><label for="regName">Name</label><input id="regName" name="name" type="text" placeholder="Your name" required></div>
+        <div class="form-group"><label for="regEmail">Gmail ID</label><input id="regEmail" name="email" type="email" placeholder="example@gmail.com" required></div>
+        <div class="form-group"><label for="regPassword">Password</label><input id="regPassword" name="password" type="password" minlength="8" placeholder="At least 8 characters" required></div>
+        <button class="btn-primary full-width" type="submit">Create account</button>
+        <div class="auth-foot"><a href="#" id="showLogin">Back to login</a></div>
+      </form>
+      <p class="small-note">Your account will be protected by the website's secure server once backend authentication is connected.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Fontbio Maker • Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow glow-1"></div><div class="bg-glow glow-2"></div>
+  <header class="header">
+    <div class="brand"><div class="logo-box">F</div><div><h1>Fontbio Maker</h1><p>Bio Generator • Font Styles • Pro</p></div></div>
+    <div class="header-actions"><span class="credit-badge" id="creditBadge">Free Credits: 3 / 3</span><button class="btn-outline btn-sm" id="logoutBtn">Logout</button></div>
+  </header>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="bioPanel">Bio Generator</button>
+    <button class="tab-btn" data-tab="fontPanel">Font Styles</button>
+    <button class="tab-btn" data-tab="subscriptionPanel">Subscription</button>
+  </nav>
+  <main class="container">
+    <section id="bioPanel" class="tab-panel active">
+      <div class="glass-card">
+        <h2>✨ Smart Bio Generator</h2><p class="subtitle">Apna naam, vibe aur keywords daalein aur modern bio ideas banayein.</p>
+        <div class="form-grid">
+          <div class="form-group"><label for="bioName">Name / Handle</label><input id="bioName" type="text" placeholder="Your name or username"></div>
+          <div class="form-group"><label for="vibe">Niche / Vibe</label><select id="vibe"><option>Content Creator / Tech</option><option>Gamer / Esports</option><option>Attitude / Stylish</option><option>Minimal / Aesthetic</option></select></div>
+        </div>
+        <div class="form-group"><label for="keywords">Keywords (comma separated)</label><input id="keywords" type="text" placeholder="creator, dreamer, official"></div>
+        <label class="checkbox-label"><input id="includeEmoji" type="checkbox" checked> Include Emojis</label>
+        <button class="btn-primary" id="generateBio">Generate Bios</button>
+      </div>
+      <div id="bioResults" class="results-grid"></div>
+    </section>
+    <section id="fontPanel" class="tab-panel">
+      <div class="glass-card">
+        <h2>🔤 Stylish Unicode Font Generator</h2><p class="subtitle">Type any text and preview stylish Unicode variations.</p>
+        <div class="form-group"><label for="fontText">Your Text</label><input id="fontText" type="text" placeholder="Type something stylish..."></div>
+        <div id="fontResults" class="font-grid"></div>
+      </div>
+    </section>
+    <section id="subscriptionPanel" class="tab-panel">
+      <div class="glass-card">
+        <h2>Choose Your Plan</h2><p class="subtitle">Upgrade your creative workflow with Fontbio Maker Pro.</p>
+        <div class="pricing-grid">
+          <article class="glass-card price-card"><h3>Free</h3><div class="price">₹0 <span>/ forever</span></div><ul><li>✔ 3 Bio Generations</li><li>✔ 5 Basic Font Styles</li><li>✖ Pro Fonts Locked</li><li>✖ Unlimited Bios</li></ul><button class="btn-outline full-width" disabled>Current Basic Tier</button></article>
+          <article class="glass-card price-card featured"><span class="popular-tag">Most Popular</span><h3>Pro Creator</h3><div class="price">₹199 <span>/ month</span></div><ul><li>✔ Unlimited Bio Generations</li><li>✔ All 10 Stylish Fonts</li><li>✔ Priority Updates</li><li>✔ Manual Payment Approval</li></ul><button class="btn-primary full-width payBtn" data-plan="Pro Creator" data-amount="199">Pay via UPI QR</button></article>
+          <article class="glass-card price-card"><h3>Studio Max</h3><div class="price">₹499 <span>/ month</span></div><ul><li>✔ Everything in Pro Creator</li><li>✔ Commercial License</li><li>✔ Custom Brand Fonts</li><li>✔ Priority Support</li></ul><button class="btn-primary full-width payBtn" data-plan="Studio Max" data-amount="499">Pay via UPI QR</button></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="paymentModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <button class="close-btn" id="closePayment" aria-label="Close">×</button>
+      <h2>Complete UPI Payment</h2><p id="selectedPlan" class="subtitle">Plan details</p>
+      <div class="qr-box"><img id="qrImage" src="my-qr.png" alt="Your UPI payment QR code"><p class="qr-hint">Replace my-qr.png with your genuine UPI QR image.</p></div>
+      <div class="upi-id-row"><span>UPI ID: <strong id="upiText">kamlesh936012@nyes</strong></span><button class="btn-outline btn-sm" id="copyUpi">Copy</button></div>
+      <form id="paymentForm">
+        <div class="form-group"><label for="utr">12-Digit UTR / Transaction ID</label><input id="utr" type="text" inputmode="numeric" maxlength="12" minlength="12" pattern="[0-9]{12}" placeholder="Enter 12-digit UTR" required></div>
+        <button class="btn-primary full-width" type="submit">Submit for Admin Approval</button>
+      </form>
+      <p class="small-note">Your subscription will activate only after the admin checks the payment and approves it.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
